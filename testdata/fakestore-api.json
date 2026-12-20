@@ -1,0 +1,86 @@
+{
+  "product": {
+    "create": {
+      "title": "Playwright API Test Product",
+      "price": 49.99,
+      "description": "Deterministic product created by the Playwright API suite.",
+      "category": "electronics",
+      "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg"
+    },
+    "update": {
+      "title": "Updated Playwright API Test Product",
+      "price": 59.99,
+      "description": "Deterministic product update from the Playwright API suite.",
+      "category": "electronics",
+      "image": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg"
+    }
+  },
+  "user": {
+    "create": {
+      "email": "playwright.api@example.com",
+      "username": "playwright_api_user",
+      "password": "ApiTestPassword!123",
+      "name": {
+        "firstname": "Playwright",
+        "lastname": "ApiUser"
+      },
+      "address": {
+        "city": "Test City",
+        "street": "Test Street",
+        "number": 123,
+        "zipcode": "12345-6789",
+        "geolocation": {
+          "lat": "40.7128",
+          "long": "-74.0060"
+        }
+      },
+      "phone": "1-555-123-4567"
+    },
+    "update": {
+      "email": "updated.playwright.api@example.com",
+      "username": "updated_playwright_api_user",
+      "password": "UpdatedApiPassword!123",
+      "name": {
+        "firstname": "Updated",
+        "lastname": "ApiUser"
+      },
+      "address": {
+        "city": "Updated Test City",
+        "street": "Updated Test Street",
+        "number": 456,
+        "zipcode": "98765-4321",
+        "geolocation": {
+          "lat": "34.0522",
+          "long": "-118.2437"
+        }
+      },
+      "phone": "1-555-987-6543"
+    }
+  },
+  "cart": {
+    "create": {
+      "products": [
+        {
+          "productId": 1,
+          "quantity": 2
+        },
+        {
+          "productId": 2,
+          "quantity": 1
+        }
+      ]
+    },
+    "update": {
+      "products": [
+        {
+          "productId": 1,
+          "quantity": 4
+        },
+        {
+          "productId": 2,
+          "quantity": 1
+        }
+      ]
+    }
+  }
+}
