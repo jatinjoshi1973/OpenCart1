@@ -66,8 +66,11 @@ export class HomePage {
     await this.page.waitForLoadState("domcontentloaded");
 
     if (!this.page.url().includes("route=product/search")) {
-      const appUrl = new URL(this.page.url()).origin;
-      await this.page.goto(`${appUrl}/index.php?route=product/search&search=${encodeURIComponent(productName)}`);
+      const searchUrl = new URL(
+        `index.php?route=product/search&search=${encodeURIComponent(productName)}`,
+        this.page.url(),
+      );
+      await this.page.goto(searchUrl.toString());
     }
   }
 

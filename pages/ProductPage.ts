@@ -67,7 +67,7 @@ export class ProductPage {
    * @returns Promise<void>
    */
   async openCart(): Promise<void> {
-    const appUrl = new URL(this.page.url()).origin;
-    await this.page.goto(`${appUrl}/index.php?route=checkout/cart`);
+    const cartUrl = new URL("index.php?route=checkout/cart", this.page.url());
+    await this.page.goto(cartUrl.toString());
   }
 }

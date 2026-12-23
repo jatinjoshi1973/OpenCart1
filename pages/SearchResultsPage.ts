@@ -33,8 +33,6 @@ export class SearchResultsPage {
    */
   async openProduct(productName: string): Promise<void> {
     await this.page
-      .getByRole("heading", { level: 4 })
-      .filter({ hasText: productName })
       .getByRole("link", { name: productName, exact: true })
       .first()
       .click();
