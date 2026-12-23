@@ -46,7 +46,7 @@ test("New customer is consistent across UI, admin, and MySQL @master @database @
 
     await test.step("Validate the customer in the OpenCart admin portal", async () => {
       await page.goto(
-        process.env.ADMIN_URL || "http://localhost/opencart/admin/index.php",
+        process.env.ADMIN_URL || "http://localhost/opencart/jatinopencart/",
       );
       await expect(
         page.getByText("Not Found", { exact: true }),
