@@ -1,4 +1,4 @@
-import { Locator, Page } from "@playwright/test";
+import { Locator, Page, expect } from "@playwright/test";
 
 export class CartPage {
   private readonly page: Page;
@@ -44,14 +44,25 @@ export class CartPage {
   }
 
   /**
-   * Reads the product unit price from the cart.
-   * @returns Promise<string>
-   */
-  async getUnitPrice(productName: string): Promise<string> {
-    const productRow = this.cartTable.getByRole("row").filter({ hasText: productName });
+ * Reads the product unit price from the cart.
+ * @returns Promise<string>
+ */
+async getUnitPrice(productName: string): Promise<string> {
+
+    const productRow = this.cartTable
+        .getByRole("row")
+        .filter({ hasText: productName });
+
+    await expect(productRow).toBeVisible({ timeout: 15000 });
+
     const unitPriceIndex = await this.getColumnIndex("Unit Price");
-    return await productRow.locator("td").nth(unitPriceIndex).innerText();
-  }
+
+    const priceLocator = productRow.locator("td").nth(unitPriceIndex);
+
+    await expect(priceLocator).toBeVisible({ timeout: 15000 });
+
+    return (await priceLocator.innerText()).trim();
+}
 
   /**
    * Reads the cart line total.

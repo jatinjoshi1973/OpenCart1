@@ -7,10 +7,17 @@ export class MyAccountPage {
 
   constructor(page: Page) {
     this.page = page;
+
     // Locators
-    this.heading = page.getByRole("heading", { name: "My Account", exact: true });
-    this.accountOptions = page.locator("#content").getByText("Edit your account information");
-  }
+    this.heading = page.locator("#content").getByRole("heading", {
+        name: "My Account",
+        exact: true
+    });
+
+    this.accountOptions = page.locator("#content").getByText(
+        "Edit your account information"
+    );
+}
 
   /**
    * Verifies that the My Account page is displayed.

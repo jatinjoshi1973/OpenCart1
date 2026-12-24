@@ -1,4 +1,4 @@
-import { Locator, Page } from "@playwright/test";
+import { Locator, Page, expect } from "@playwright/test";
 
 export class RegisterPage {
   private readonly firstName: Locator;
@@ -25,12 +25,21 @@ export class RegisterPage {
   }
 
   /**
-   * Verifies that the registration page is displayed.
-   * @returns Promise<boolean>
-   */
-  async isRegisterPageExists(): Promise<boolean> {
-    return await this.heading.isVisible();
-  }
+ * Verifies that the registration page is displayed.
+ * @returns Promise<boolean>
+ */
+async isRegisterPageExists(): Promise<boolean> {
+    try {
+        await this.heading.waitFor({
+            state: 'visible',
+            timeout: 15000
+        });
+
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
 
   /**
    * Registers a new customer.
