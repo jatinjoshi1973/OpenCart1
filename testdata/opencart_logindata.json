@@ -7,19 +7,19 @@
   },
   {
     "testName": "Invalid login",
-    "email": "abcxyz@xyz.com",
+    "email": "abcxy@xyz.com",
     "password": "abcxyx",
     "expected": "failure"
   },
   {
     "testName": "Invalid login",
     "email": " ",
-    "password": "abcxyx",
+    "password": "abcxy",
     "expected": "failure"
   },
   {
     "testName": "Invalid login",
-    "email": "abcxyz@xyz.com",
+    "email": "abcxy@xyz.com",
     "password": " ",
     "expected": "failure"
   },

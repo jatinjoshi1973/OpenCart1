@@ -13,7 +13,7 @@ export class Helper {
 
   static getLoginDetails() {
     return {
-      email: "mani@xyz.com",
+      email: "pavanol@xyz.com",
       password: "test@123",
     };
   }
