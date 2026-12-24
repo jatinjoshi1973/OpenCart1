@@ -23,7 +23,7 @@
     "mysql2": "^3.26.6",
     "xlsx": "^0.18.5"
   },
-"scripts": {
+"script": {
     "test:api": "playwright test --grep @api",
     "test:web": "playwright test --grep @web",
     "test:master": "playwright test --grep @master",
