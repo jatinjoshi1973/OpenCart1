@@ -269,6 +269,11 @@ test("End-to-end shopping flow @master @sanity @regression @end-to-end @web", as
 
   await test.step("6) Verify cart product, quantity, price, and total", async () => {
     await productPage.openCart();
+    console.log("Product:", productName);
+    console.log("Quantity:", await cartPage.getQuantity(productName));
+    console.log("Unit Price:", await cartPage.getUnitPrice(productName));
+    console.log("Line Total:", await cartPage.getLineTotal(productName));
+    console.log("Cart Total:", await cartPage.getCartTotal());
     expect(await cartPage.isCartPageExists()).toBeTruthy();
     expect(await cartPage.getProductName(productName)).toContain(productName);
     expect(await cartPage.getQuantity(productName)).toBe(quantity);

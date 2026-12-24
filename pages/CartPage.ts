@@ -70,8 +70,12 @@ async getUnitPrice(productName: string): Promise<string> {
    */
   async getLineTotal(productName: string): Promise<string> {
     const productRow = this.cartTable.getByRole("row").filter({ hasText: productName });
+    await expect(productRow).toHaveCount(1);
     const totalIndex = await this.getColumnIndex("Total");
-    return await productRow.locator("td").nth(totalIndex).innerText();
+    const totalLocator = productRow.locator("td").nth(totalIndex);
+    await expect(totalLocator).toBeVisible();
+   // return await productRow.locator("td").nth(totalIndex).innerText();
+   return (await totalLocator.innerText()).trim();
   }
 
   /**
@@ -80,7 +84,7 @@ async getUnitPrice(productName: string): Promise<string> {
    * @returns Promise<number>
    */
   async getColumnIndex(headerName: string): Promise<number> {
-    const headers = this.cartTable.getByRole("columnheader");
+    const headers = this.cartTable.getByRole("columnheader").first();
     const count = await headers.count();
 
     for (let index = 0; index < count; index++) {
@@ -105,6 +109,7 @@ async getUnitPrice(productName: string): Promise<string> {
       .getByRole("row")
       .filter({ hasText: "Total" })
       .filter({ hasNotText: "Sub-Total" });
-    return await totalRow.locator("td").last().innerText();
+      //await expect(totalRow).toHaveCount(1);
+    return (await totalRow.locator("td").last().innerText()).trim();
   }
 }
