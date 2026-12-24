@@ -95,7 +95,7 @@ test("Invalid login test @master @sanity @regression @web", async ({
   });
 
   await test.step("2) Submit invalid credentials", async () => {
-    await loginPage.login("abcxyz@xyz.com", "abcxyx");
+    await loginPage.login("abcxy@xyz.com", "abcxy");
   });
 
   await test.step("3) Verify authentication failure", async () => {
